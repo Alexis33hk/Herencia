@@ -19,11 +19,14 @@ public class Main {
         int op;
         do {
             System.out.println("1. Crear un nuevo empleado");
-            System.out.println("2. Mostrar la lista de empleados");
-            System.out.println("3. Buscar empleado por nombre");
-            System.out.println("4. Modificar empleado");
-            System.out.println("5.Calcular salario de un empleado");
-            System.out.print("Seleccione una opción: ");
+            System.out.println("2. Mostrar a todos los  empleados");
+            System.out.println("3 Mostrar solo empleados administrativos");
+            System.out.println("4 Mostrar solo empleados por horas");
+            System.out.println("5 Mostrar solo empleados por horas");
+            System.out.println("6. Modificar empleado");
+            System.out.println("7. Buscar empleado por nombre");
+            System.out.println("6. Modificar empleado");
+            System.out.print("8.Seleccione una opción: ");
             op = teclado.nextInt();
 
             switch (op) {
@@ -65,36 +68,94 @@ public class Main {
                     }
                     break;
 
+
+
                 case 2:
-                    if (lstEmpleados.isEmpty()) {
-                        System.out.println("No hay empleados registrados.");
-                    } else {
-                        for (Empleado e : lstEmpleados) {
-                            System.out.println(e);
+                    for (Empleado p : lstEmpleados) {
+                        System.out.println(p);
+
+                    }
+                    break;
+                case 3:
+                    for (Empleado E: lstEmpleados){
+                        if (E instanceof  EmpladoAdministrativo){
+                            System.out.println(E);
                         }
                     }
                     break;
-
-                case 3:
-                    for (Empleado p : lstEmpleados) {
-                        System.out.println(p);
-                    }
                 case 4:
-                    System.out.print("Ingrese el nombre del empleado a modificar: ");
+                    for (Empleado E: lstEmpleados){
+                        if (E instanceof  EmpleadoHoras){
+                            System.out.println(E);
+                        }
+                    }
+                    break;
+                case 5:
+                    for (Empleado E: lstEmpleados){
+                        if (E instanceof  EmpleadoVentas){
+                            System.out.println(E);
+                        }
+                    }
+                    break;
+                case 6:
+                    teclado.nextLine();
+                    System.out.print("Ingrese el nombre del empleado a modificar (aumentar salario): ");
                     String nombreModificar = teclado.next();
                     for (Empleado e : lstEmpleados) {
                         if (e.getNombre().equalsIgnoreCase(nombreModificar)) {
                             System.out.println("Empleado encontrado: " + e);
-                            System.out.print("Ingrese nuevo salario base: ");
+                            System.out.print("aumentar salario base: ");
                             double nuevoSalario = teclado.nextDouble();
-                            e.setSalarioBase(nuevoSalario);
+                            e.setSalarioBase( e.getSalarioBase() + nuevoSalario );
                             System.out.println("Salario actualizado.");
                             break;
                         }
                     }
                     break;
+                case 7:
+                    teclado.nextLine();
+                    System.out.print("Ingrese el nombre del empleado a modificar (aumentar salario): ");
+                    String nombreModifica4 = teclado.next();
+                    for (Empleado e : lstEmpleados) {
+                        if (e.getNombre().equalsIgnoreCase(nombreModifica4)) {
+                            System.out.println("Empleado encontrado: " + e);
+                            System.out.print("aumentar salario base: ");
+                            double nuevoSalario = teclado.nextDouble();
+                            System.out.print("calcular salario nuevo  por bonificacion: ");
+                            double bonificacion = teclado.nextDouble();
+                            e.setSalarioBase( e.getSalarioBase() +( nuevoSalario * bonificacion) );
+                            System.out.println("Salario actualizado.");
+                            break;
+                        }
+                    }
+                    break;
+                case 8:
+                    String nombre1;
+                    System.out.println("INGRESE EL NOMBRE DEL EMPLEADO QUE DESEA BUSCAR");
+                    nombre1 = teclado.next();
+                    if(lstEmpleados.isEmpty()){
+                        System.out.println("LA LISTA NO TIENE ELEMENTOS");
+                    }else {
+                        Empleado pj1 = null;
+                        for (Empleado p : lstEmpleados) {
+                            if (p.getNombre().equalsIgnoreCase(nombre1)) {
+                                pj1 = p;
+                                break;
+                            }
+                            break;
+                        }
+                        if (pj1 != null){
+                            System.out.println("Empleado encontrado:"+ pj1);
+                        }else{
+                            System.out.println("No se encontro el empleado");
+                        }
+                        break;
+                    }
+
+
+
             }
-        } while (op != 5);
+        } while (op != 9);
 
         teclado.close();
     }

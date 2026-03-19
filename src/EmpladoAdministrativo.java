@@ -1,6 +1,8 @@
 public class EmpladoAdministrativo extends Empleado {
     protected double bonificacion;
 
+
+
     public EmpladoAdministrativo() {
     }
 
@@ -31,5 +33,9 @@ public class EmpladoAdministrativo extends Empleado {
         System.out.println("Salario base" + salarioBase);
         System.out.println("Bonificacion"+ bonificacion);
 
+    }
+    public double calcularSalario(double cal){
+        cal = salarioBase+bonificacion;
+        return cal;
     }
 }
